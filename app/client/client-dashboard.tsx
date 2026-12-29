@@ -420,8 +420,8 @@ export default function ClientDashboard({
               {[...messages]
                 .map((m, i) => ({ m, i }))
                 .sort((a, b) => {
-                  const at = a.m.at ? Date.parse(a.m.at) : a.i;
-                  const bt = b.m.at ? Date.parse(b.m.at) : b.i;
+                  const at = a.m.at ?? a.i;
+                  const bt = b.m.at ?? b.i;
                   return at - bt;
                 })
                 .map(({ m, i }) => (
