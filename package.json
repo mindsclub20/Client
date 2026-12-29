@@ -1,11 +1,11 @@
 {
   "name": "maxweb",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "npm run prebuild && next dev",
-    "prebuild": "mkdir -p public && unzip -o MAXWEB.zip 'index.html' 'css/*' 'js/script.js' 'images/*' -d public && mv public/index.html public/site-source.html && node scripts/embed-site-source.mjs",
+    "prebuild": "mkdir -p public && unzip -o MAXWEB.zip 'index.html' 'css/*' 'js/script.js' 'images/*' -d public && mv public/index.html public/site-source.html && if [ -f public/brand/logo.svg ]; then cp public/brand/logo.svg public/images/logo.svg; fi && node scripts/embed-site-source.mjs",
     "build": "next build",
     "start": "next start",
     "test": "node --test tests/*.test.mjs",
