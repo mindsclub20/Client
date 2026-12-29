@@ -3,13 +3,11 @@ name: MAXWEB CI
 on:
   push:
     branches:
-      - fix/cron-summary-reliability
-      - feature/admin-ai-conversation-monitor
+      - main
+      - fix/maxweb-homepage-and-ci
   pull_request:
     branches:
       - main
-      - feature/ai-admin-client-dashboards
-      - fix/cron-summary-reliability
 
 permissions:
   contents: read

@@ -417,7 +417,14 @@ export default function ClientDashboard({
                 border: "1px solid rgba(255,255,255,0.08)",
               }}
             >
-              {messages.map((m, i) => (
+              {[...messages]
+                .map((m, i) => ({ m, i }))
+                .sort((a, b) => {
+                  const at = a.m.at ? Date.parse(a.m.at) : a.i;
+                  const bt = b.m.at ? Date.parse(b.m.at) : b.i;
+                  return at - bt;
+                })
+                .map(({ m, i }) => (
                 <div
                   key={i}
                   style={{
