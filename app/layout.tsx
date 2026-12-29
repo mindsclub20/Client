@@ -3,7 +3,7 @@ import "./globals.css";
 
 const siteUrl = "https://maxxweb.in";
 const instagramUrl = "https://www.instagram.com/maxweb.in/";
-const logoUrl = `${siteUrl}/images/logo.svg`;
+const logoUrl = `${siteUrl}/favicon.svg`;
 const logoPng = `${siteUrl}/images/logo.png`;
 
 const structuredData = {
@@ -55,13 +55,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/images/logo.svg", type: "image/svg+xml" },
       { url: "/images/logo.png", type: "image/png", sizes: "32x32" },
-      { url: "/images/icon-180.png", type: "image/png", sizes: "180x180" },
     ],
-    shortcut: "/favicon.ico",
-    apple: [{ url: "/images/apple-touch-icon.png", sizes: "180x180" }],
+    shortcut: "/favicon.svg",
+    apple: [{ url: "/favicon.svg" }],
   },
   manifest: "/site.webmanifest",
   openGraph: {
@@ -86,6 +85,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <head>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
