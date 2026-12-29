@@ -52,6 +52,7 @@ export default function HomePage() {
   return (
     <>
       <div dangerouslySetInnerHTML={{ __html: markup }} />
+      <div style={{ padding: "18px 24px", textAlign: "center" }}><a href="https://www.instagram.com/maxweb.in/" target="_blank" rel="noopener noreferrer" aria-label="Follow MAXXWEB on Instagram" style={{ color: "inherit", textDecoration: "none", fontWeight: 600 }}>Instagram · @maxweb.in</a></div>
       <Script src="/js/script.js" strategy="afterInteractive" />
       <Script src="/js/auth.js" strategy="afterInteractive" />
     </>
