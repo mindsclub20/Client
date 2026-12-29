@@ -50,7 +50,10 @@ const markup = body
   // Official Instagram
   .replaceAll("https://instagram.com/maxweb5500", "https://www.instagram.com/maxweb.in/")
   .replaceAll("Instagram @maxweb5500", "Instagram @maxweb.in")
-  .replaceAll("maxweb5500", "maxweb.in");
+  .replaceAll("maxweb5500", "maxweb.in")
+  // Brand spelling: MAXWEB → MAXXWEB (do not touch maxweb.in domain/handle)
+  .replaceAll("MAXWEB", "MAXXWEB")
+  .replaceAll("Maxweb", "Maxxweb");
 
 export default function HomePage() {
   return (
