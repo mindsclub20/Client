@@ -4,6 +4,7 @@ import "./globals.css";
 const siteUrl = "https://maxxweb.in";
 const instagramUrl = "https://www.instagram.com/maxweb.in/";
 const logoUrl = `${siteUrl}/images/logo.svg`;
+const logoPng = `${siteUrl}/images/logo.png`;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -12,6 +13,7 @@ const structuredData = {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
       name: "MAXXWEB",
+      alternateName: ["MAXWEB", "MAXXWEB India"],
       url: siteUrl,
       logo: {
         "@type": "ImageObject",
@@ -19,7 +21,8 @@ const structuredData = {
       },
       sameAs: [instagramUrl],
       description:
-        "MAXXWEB designs and develops modern websites and brand experiences for businesses.",
+        "MAXXWEB designs and develops modern websites and brand experiences for businesses in India.",
+      areaServed: "IN",
     },
     {
       "@type": "WebSite",
@@ -38,18 +41,29 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "MAXXWEB | Website Design, Development & Branding",
   description:
-    "MAXXWEB designs and develops modern, mobile-friendly websites and brand experiences for businesses. Explore our work, website concepts and digital services.",
+    "MAXXWEB designs and develops modern, mobile-friendly websites and brand experiences for businesses. Website design, development and branding starting at ₹6,000 with a free one-year warranty.",
+  keywords: [
+    "MAXXWEB",
+    "MAXXWEB India",
+    "MAXXWEB website design",
+    "MAXXWEB website development",
+    "MAXXWEB branding",
+    "website design India",
+  ],
   alternates: {
     canonical: "/",
   },
   icons: {
     icon: [
+      { url: "/favicon.ico", sizes: "any" },
       { url: "/images/logo.svg", type: "image/svg+xml" },
-      { url: "/images/logo.png", type: "image/png" },
+      { url: "/images/logo.png", type: "image/png", sizes: "32x32" },
+      { url: "/images/icon-180.png", type: "image/png", sizes: "180x180" },
     ],
-    shortcut: "/images/logo.png",
-    apple: "/images/logo.png",
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/images/apple-touch-icon.png", sizes: "180x180" }],
   },
+  manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
     url: siteUrl,
@@ -57,12 +71,14 @@ export const metadata: Metadata = {
     title: "MAXXWEB | Website Design, Development & Branding",
     description:
       "Modern, mobile-friendly websites and brand experiences for businesses. Explore MAXXWEB's work and digital services.",
+    images: [{ url: logoPng, alt: "MAXXWEB logo" }],
   },
   twitter: {
     card: "summary",
     title: "MAXXWEB | Website Design, Development & Branding",
     description:
       "Modern, mobile-friendly websites and brand experiences for businesses.",
+    images: [logoPng],
   },
 };
 
