@@ -3,21 +3,21 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://maxxweb.in"),
-  title: "MAXWEB | Websites & Branding",
-  description: "Fast, private and thoughtfully designed websites for businesses. Explore MAXWEB website design, branding and live website concepts.",
+  title: "MAXXWEB | Websites & Branding",
+  description: "Fast, private and thoughtfully designed websites for businesses. Explore MAXXWEB website design, branding and live website concepts.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     url: "https://maxxweb.in/",
-    siteName: "MAXWEB",
-    title: "MAXWEB | Websites & Branding",
+    siteName: "MAXXWEB",
+    title: "MAXXWEB | Websites & Branding",
     description: "Fast, private and thoughtfully designed websites for businesses.",
   },
   twitter: {
     card: "summary",
-    title: "MAXWEB | Websites & Branding",
+    title: "MAXXWEB | Websites & Branding",
     description: "Fast, private and thoughtfully designed websites for businesses.",
   },
 };
