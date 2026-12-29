@@ -2,10 +2,24 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var form = $("af");
+  var AUTHGEAR_START = "/api/auth/authgear/start";
+
+  // Route the public "Talk to Priya" entry point through Authgear before opening chat.
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    var trigger = target && target.closest ? target.closest("a, button, [role='button']") : null;
+    if (!trigger) return;
+    var label = (trigger.textContent || trigger.getAttribute("aria-label") || "").replace(/\\s+/g, " ").trim();
+    if (/talk\\s+to\\s+priya/i.test(label)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      window.location.assign(AUTHGEAR_START);
+    }
+  }, true);
+
   if (!form) return;
 
   var mode = "login", user = null, busy = false;
-  var AUTHGEAR_START = "/api/auth/authgear/start";
 
   function api(path, body) {
     var opts = { method: body ? "POST" : "GET", credentials: "same-origin", headers: {} };
