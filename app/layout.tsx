@@ -23,7 +23,7 @@ const structuredData = {
       },
       sameAs: [instagramUrl],
       description:
-        "MAXXWEB designs and develops modern websites and brand experiences for businesses in India.",
+        "MAXXWEB provides website design, development, branding and digital solutions for businesses in India.",
       areaServed: "IN",
     },
     {
@@ -41,16 +41,19 @@ const structuredData = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "MAXXWEB | Website Design, Development & Branding",
+  title: {
+    default: "MAXXWEB | Website Design & Development Agency in India",
+    template: "%s | MAXXWEB",
+  },
   description:
-    "MAXXWEB designs and develops modern, mobile-friendly websites and brand experiences for businesses. Website design, development and branding starting at ₹6,000 with a free one-year warranty.",
+    "MAXXWEB provides website design, development, branding and digital solutions for businesses in India. Explore our portfolio and start your project from ₹5,999.",
   keywords: [
     "MAXXWEB",
-    "MAXXWEB India",
-    "MAXXWEB website design",
-    "MAXXWEB website development",
-    "MAXXWEB branding",
-    "website design India",
+    "Website design India",
+    "Website development India",
+    "Business website design",
+    "Website development services",
+    "Branding services India",
   ],
   alternates: {
     canonical: "/",
@@ -69,16 +72,16 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "MAXXWEB",
-    title: "MAXXWEB | Website Design, Development & Branding",
+    title: "MAXXWEB | Website Design & Development Agency in India",
     description:
-      "Modern, mobile-friendly websites and brand experiences for businesses. Explore MAXXWEB's work and digital services.",
+      "Website design, development and branding for businesses in India. Projects start from ₹5,999.",
     images: [{ url: logoPng, alt: "MAXXWEB logo" }],
   },
   twitter: {
     card: "summary",
-    title: "MAXXWEB | Website Design, Development & Branding",
+    title: "MAXXWEB | Website Design & Development Agency in India",
     description:
-      "Modern, mobile-friendly websites and brand experiences for businesses.",
+      "Website design, development and branding for businesses in India. From ₹5,999.",
     images: [logoPng],
   },
 };
