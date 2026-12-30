@@ -23,7 +23,7 @@ export default async function ClientPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user) redirect("/#login");
+  if (!user) redirect("/login");
 
   const isAdmin = user.app_metadata?.role === "admin";
   if (isAdmin) redirect("/admin");
