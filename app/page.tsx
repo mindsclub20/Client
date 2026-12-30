@@ -100,7 +100,7 @@ const teamBlock =
 const leadership = `<section id="team"><div class="wrap"><h2>Leadership</h2><p class="lead">Three people you can talk to directly.</p>
 <div class="team"><div><div class="dp"><svg><use href="#u"/></svg></div><b>M. Sai Charan Reddy</b><span>Founder & CEO</span></div>
 <div><div class="dp"><svg><use href="#u"/></svg></div><b>Karthik Reddy</b><span>Founder & MD</span></div>
-<div><div class="dp"><svg><use href="#u"/></svg></div><b>B.V. Shyam Sundar</b><span>Co-founder</span></div></div></div></section>`;
+<div><div class="dp"><svg><use href="#u"/></svg></div><b>B.V. Shyam Sundar</b><span>Founder &amp; CTO</span></div></div></div></section>`;
 markup = markup.replace(teamBlock, leadership);
 
 // Fallback: if only cofounder left from older pipeline
