@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import DemoPage from "../DemoPage";
 
 export const metadata: Metadata = {
-  title: "Business Website Demo | MAXWEB",
-  description: "Explore a business landing page concept by MAXWEB, showcasing strategy, design and digital services.",
+  title: "Business Website Demo",
+  description:
+    "Business landing page concept by MAXXWEB — services, outcomes and enquiry-focused layout.",
   alternates: { canonical: "/demos/business" },
 };
 
