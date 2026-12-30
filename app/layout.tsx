@@ -18,6 +18,8 @@ const structuredData = {
       logo: {
         "@type": "ImageObject",
         url: logoUrl,
+        width: 64,
+        height: 64,
       },
       sameAs: [instagramUrl],
       description:
@@ -55,12 +57,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/images/logo.svg", type: "image/svg+xml" },
-      { url: "/images/logo.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/images/logo.png", type: "image/png", sizes: "48x48" },
     ],
-    shortcut: "/favicon.svg",
-    apple: [{ url: "/favicon.svg" }],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/favicon.svg", sizes: "180x180" }],
   },
   manifest: "/site.webmanifest",
   openGraph: {
@@ -85,7 +87,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <head>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" href="/images/logo.png" type="image/png" sizes="48x48" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
