@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /client
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+Disallow: /auth/
+Disallow: /authgear/
 
 Sitemap: https://maxxweb.in/sitemap.xml
