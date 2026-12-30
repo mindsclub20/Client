@@ -3,15 +3,9 @@ import { SITE_SOURCE_HTML } from "@/lib/generated-site-source";
 
 const source = SITE_SOURCE_HTML;
 
-// Replace Joshua co-founder block with B.V. Shyam Sundar only.
-const cofounderSection =
-  /<section id="cofounder">[\s\S]*?<\/section>/i;
-const cofounderReplacement = `<section id="cofounder"><div class="wrap"><h2>Co-founder</h2><p class="lead">Also happy to talk with you about your project.</p>
-<div class="team solo"><div><div class="dp"><svg><use href="#u"/></svg></div><b>B.V. Shyam Sundar</b><span>Co-founder</span></div></div></div></section>`;
-const withoutJoshua = source.replace(cofounderSection, cofounderReplacement);
+const body = source.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? "";
 
-const body = withoutJoshua.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? "";
-const markup = body
+let markup = body
   .replace(/<title>[\s\S]*?<\/title>/gi, "")
   .replace(/<link\b[^>]*>/gi, "")
   .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
@@ -47,13 +41,73 @@ const markup = body
     "Another website built by MAXWEB.",
     "Soft creative UI — selected work, personality and contact."
   )
-  // Official Instagram
+  // Official Instagram (handle stays @maxweb.in)
   .replaceAll("https://instagram.com/maxweb5500", "https://www.instagram.com/maxweb.in/")
   .replaceAll("Instagram @maxweb5500", "Instagram @maxweb.in")
   .replaceAll("maxweb5500", "maxweb.in")
-  // Brand spelling: MAXWEB → MAXXWEB (do not touch maxweb.in domain/handle)
+  // Brand spelling
   .replaceAll("MAXWEB", "MAXXWEB")
-  .replaceAll("Maxweb", "Maxxweb");
+  .replaceAll("Maxweb", "Maxxweb")
+  // Missing space after bold labels
+  .replaceAll("</b>We ", "</b> We ")
+  .replaceAll("</b>Your ", "</b> Your ")
+  .replaceAll("</b>Forms ", "</b> Forms ")
+  .replaceAll("</b>Every ", "</b> Every ")
+  .replaceAll("</b>You ", "</b> You ")
+  .replaceAll("<b>Priya</b><small>MAXXWEB assistant</small>", "<b>Priya</b><small> · MAXXWEB assistant</small>")
+  .replaceAll("<b>Priya</b><small>MAXWEB assistant</small>", "<b>Priya</b><small> · MAXXWEB assistant</small>")
+  // Softer payment copy — UPI shared after quote, not raw personal ID on homepage
+  .replaceAll(
+    "<b>Pay with PhonePe or FamPay</b> We take payments through PhonePe and FamPay only, so every transaction is traceable.",
+    "<b>Secure UPI payments</b> We accept UPI after your quote is confirmed on WhatsApp. Payment details are shared privately with your quote."
+  )
+  .replaceAll(
+    "<b>Pay with PhonePe or FamPay</b>We take payments through PhonePe and FamPay only, so every transaction is traceable.",
+    "<b>Secure UPI payments</b> We accept UPI after your quote is confirmed on WhatsApp. Payment details are shared privately with your quote."
+  )
+  .replaceAll("PhonePe & FamPay", "UPI payments")
+  .replaceAll("PhonePe & FamPay", "UPI payments")
+  .replaceAll(
+    '<span>FamPay UPI ID</span><code id="upi">8978957342@fam</code>',
+    '<span>UPI for confirmed quotes</span><code id="upi">Shared on WhatsApp with your quote</code>'
+  )
+  .replaceAll(
+    'href="upi://pay?pa=8978957342@fam&pn=MAXXWEB&cu=INR"',
+    'href="#pricing"'
+  )
+  .replaceAll(
+    'href="upi://pay?pa=8978957342@fam&pn=MAXXWEB&cu=INR"',
+    'href="#pricing"'
+  )
+  // Login trust line — less technical
+  .replaceAll(
+    "Passwords are hashed before they are stored. MAXXWEB never keeps your password in plain text.",
+    "Your account is protected with secure sign-in."
+  )
+  .replaceAll(
+    "Passwords are hashed before they are stored. MAXWEB never keeps your password in plain text.",
+    "Your account is protected with secure sign-in."
+  )
+  // Portal placeholder — clearer, less incomplete-sounding
+  .replaceAll(
+    "Your project updates will appear here. For now, the quickest way to reach the founders is WhatsApp.",
+    "Message the team on WhatsApp for project updates and support."
+  );
+
+// Merge founders + co-founder into one Leadership section
+const teamBlock =
+  /<section id="team">[\s\S]*?<\/section>\s*<section id="cofounder">[\s\S]*?<\/section>/i;
+const leadership = `<section id="team"><div class="wrap"><h2>Leadership</h2><p class="lead">Three people you can talk to directly.</p>
+<div class="team"><div><div class="dp"><svg><use href="#u"/></svg></div><b>M. Sai Charan Reddy</b><span>Founder & CEO</span></div>
+<div><div class="dp"><svg><use href="#u"/></svg></div><b>Karthik Reddy</b><span>Founder & MD</span></div>
+<div><div class="dp"><svg><use href="#u"/></svg></div><b>B.V. Shyam Sundar</b><span>Co-founder</span></div></div></div></section>`;
+markup = markup.replace(teamBlock, leadership);
+
+// Fallback: if only cofounder left from older pipeline
+markup = markup.replace(
+  /<section id="cofounder">[\s\S]*?<\/section>/i,
+  ""
+);
 
 export default function HomePage() {
   return (
